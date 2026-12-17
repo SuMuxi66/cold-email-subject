@@ -1,20 +1,10 @@
-"""Emit one reusable cold-email subject-line formula."""
+import os
 
-from pathlib import Path
-
-TEXT = (
-    "Formula: {metric} at {company} — {one specific cause}?\n"
-    "Example: 12% checkout drop-off at Fern & Co — is it the address step?"
+ENTRY = (
+    "Formula: {Their page} loses people at {exact step} - I filmed the {seconds} fix\n"
+    "Example: Your pricing page loses mobile users at the trial button - I filmed the 40-second fix"
 )
 
-
-def main() -> None:
-    assert len(TEXT.split()) < 40 and len(TEXT) <= 280
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(TEXT + "\n", encoding="utf-8")
-    destination.chmod(0o644)
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(ENTRY)
